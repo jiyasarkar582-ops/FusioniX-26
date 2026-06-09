@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FUSIONIX'26 — The Ultimate Sustainable ECE & IoT Hackathon</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="FusioniX'26 is a 24-hour hackathon by the Departments of ECE and CSE (IoT) at UEM Kolkata. Build sustainable hardware & software solutions for a greener tomorrow.">
+  <meta name="keywords" content="FusioniX, Hackathon, UEM Kolkata, Sustainability, ECE, IoT, IoT Hackathon, Engineering, Kolkata Hackathon">
+  <meta name="author" content="ECE & CSE(IoT) UEM Kolkata">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+  <!-- ─── PRELOADER SCREEN ─── -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-backdrop"></div>
+    <div class="preloader-scanline"></div>
+    <div class="preloader-content">
+      <div class="preloader-glitch" data-text="FUSIONIX'26">FUSIONIX'26</div>
+      <div class="preloader-sub">SUSTAINABLE INNOVATION LABS</div>
+      <div class="preloader-progress-ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="45" />
+          <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="45" />
+        </svg>
+        <div class="preloader-percentage" id="loadPercent">0%</div>
+      </div>
+      <div class="preloader-status" id="loadStatus">INITIALIZING CORE NEURAL NETWORKS...</div>
+      <div class="preloader-console-container">
+        <div class="preloader-console" id="preloaderConsole"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Canvas Background -->
+  <div class="canvas-container" id="canvasContainer">
+    <canvas id="threeCanvas" class="three-canvas"></canvas>
+  </div>
+
+  <!-- Glow overlays for visual depth -->
+  <div class="radial-glow glow-1"></div>
+  <div class="radial-glow glow-2"></div>
+
+  <!-- ─── NAV HEADER ─── -->
+  <header class="main-header">
+    <div class="header-blur"></div>
+    <div class="header-container">
+      <nav class="nav-left" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-item">Home</a></li>
+          <li><a href="#about" class="nav-item">About</a></li>
+          <li><a href="#timeline" class="nav-item">Timeline</a></li>
+        </ul>
+      </nav>
+
+      <div class="logo-container">
+        <a href="#home" class="logo-link" aria-label="FusioniX Home">
+          <img src="image/logo.png" alt="FusioniX Logo" class="brand-logo" id="headerLogo">
+          <span class="brand-logo-fallback">FUSIONIX</span>
+        </a>
+      </div>
+
+      <nav class="nav-right" aria-label="Secondary navigation">
+        <ul class="nav-links">
+          <li><a href="#teams" class="nav-item">Teams</a></li>
+          <li><a href="#sponsors" class="nav-item">Sponsors</a></li>
+          <li><a href="#faq" class="nav-item">FAQ's</a></li>
+        </ul>
+      </nav>
+
+      <!-- Neural Audio Synth Feed Toggle -->
+      <button class="audio-toggle-btn" id="audioToggle" aria-label="Toggle Neural Audio Feed">
+        <span class="audio-icon" id="audioIcon">🔈</span>
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── MOBILE NAVIGATION DRAWER ─── -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation menu">
+    <div class="drawer-header">
+      <div class="drawer-logo">FUSIONIX'26</div>
+      <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#home" class="drawer-link">Home</a>
+      <a href="#about" class="drawer-link">About</a>
+      <a href="#timeline" class="drawer-link">Timeline</a>
+      <a href="#teams" class="drawer-link">Teams</a>
+      <a href="#sponsors" class="drawer-link">Sponsors</a>
+      <a href="#faq" class="drawer-link">FAQ's</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+    </nav>
+  </div>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ─── HERO SECTION ─── -->
+  <section class="hero-section" id="home">
+    <!-- Volumetric panning hero background image -->
+    <div class="hero-bg-image" aria-hidden="true"></div>
+
+    <!-- Diagonally meeting hands (Cybertech + Sustainability) -->
+    <div class="hero-hands-container" aria-hidden="true" id="heroHands">
+      <img src="image/robot_hand.png?v=3" alt="Robot Cyber Hand" class="hero-hand hand-robot">
+      <img src="image/green_hand.png?v=3" alt="Eco Leaf Hand" class="hero-hand hand-green">
+      <div class="scanner-line scanner-robot"></div>
+      <div class="scanner-line scanner-green"></div>
+      <div class="hands-spark" id="handsSpark"></div>
+      
+      <!-- Holographic Floating HUD tags -->
+      <div class="hud-tag hud-robot" id="hudRobot">
+        <div class="hud-line"></div>
+        <div class="hud-box">
+          <div class="hud-title">SYSTEM: CYBER_SYNC_01</div>
+          <div class="hud-data">LINK: <span class="green-glow-text" id="hudRobotLink">98.4%</span></div>
+          <div class="hud-data">NODE: ACTIVE_IoT_CORE</div>
+        </div>
+      </div>
+      <div class="hud-tag hud-green" id="hudGreen">
+        <div class="hud-line"></div>
+        <div class="hud-box">
+          <div class="hud-title">SOURCE: ECO_ORGANIC_02</div>
+          <div class="hud-data">INTEGRITY: <span class="green-glow-text">100% SECURE</span></div>
+          <div class="hud-data">BIOMASS: OPTIMAL</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="tagline-container fade-in">
+        <span class="cyber-badge">ECE & CSE(IoT) PRESENTATION</span>
+        <div class="tagline">INNOVATE &bull; BUILD &bull; SUSTAIN</div>
+      </div>
+      
+      <h1 class="hero-title fade-in">
+        <span class="giant-text">FUSIONIX'26</span>
+        <span class="sub-giant">THE ULTIMATE SUSTAINABLE ECE & IoT INNOVATION HACKATHON</span>
+      </h1>
+      
+      <p class="hero-subtitle fade-in">
+        Build solutions for a smarter, greener and more connected tomorrow.
+      </p>
+
+      <div class="hero-ctas fade-in">
+        <button class="register-btn" onclick="alert('Registration coming soon!')">
+          <span class="btn-inner">REGISTER NOW!!</span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+
+      <!-- Perks grid -->
+      <div class="perks-grid fade-in">
+        <div class="perk-card">
+          <div class="perk-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </div>
+          <div class="perk-text">
+            <span class="perk-val">₹50K</span>
+            <span class="perk-lbl">Prize Pool</span>
+          </div>
+        </div>
+
+        <div class="perk-card">
+          <div class="perk-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div class="perk-text">
+            <span class="perk-val">24 Hour</span>
+            <span class="perk-lbl">Hackathon</span>
+          </div>
+        </div>
+
+        <div class="perk-card">
+          <div class="perk-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <div class="perk-text">
+            <span class="perk-val">ECE & CSE(IoT)</span>
+            <span class="perk-lbl">Organized By</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="mouse">
+        <span class="wheel"></span>
+      </span>
+      <span class="scroll-text">SCROLL TO EXPLORE</span>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT SECTION ─── -->
+  <section class="about-section" id="about">
+    <div class="section-container">
+      <div class="section-header scroll-reveal">
+        <h2 class="section-title">ABOUT <span class="green-glow">US</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card scroll-reveal">
+          <div class="card-corner corner-tl"></div>
+          <div class="card-corner corner-tr"></div>
+          <div class="card-corner corner-bl"></div>
+          <div class="card-corner corner-br"></div>
+          <div class="about-body-text">
+            <p>FusioniX is a 24-hour hackathon by the Departments of ECE and CSE (IoT) at the University of Engineering & Management, where participants transform ideas into real-world solutions through integrated hardware and software innovation.</p>
+            <p>With no fixed domain — spanning intelligent systems, environmental monitoring, industrial safety, and beyond — teams ideate, design, and prototype across multiple competitive rounds.</p>
+            <p>Judged on creativity and real-world impact, top performers win prizes and cash rewards alongside valuable feedback from industry experts. Full meals provided. At FusioniX, innovation is expected. Ideas become solutions.</p>
+          </div>
+        </div>
+
+        <div class="about-side-panel scroll-reveal">
+          <div class="eco-metrics">
+            <div class="metric-box">
+              <div class="metric-number">100%</div>
+              <div class="metric-label">Sustainable Solutions Focus</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-number">Hardware+</div>
+              <div class="metric-label">Software Co-design</div>
+            </div>
+          </div>
+          <button class="know-more-btn" onclick="document.getElementById('faq').scrollIntoView({behavior: 'smooth'})">
+            <span>Want to Know More?</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TIMELINE SECTION ─── -->
+  <section class="timeline-section" id="timeline">
+    <div class="section-container">
+      <div class="section-header scroll-reveal">
+        <h2 class="section-title">EVENT <span class="green-glow">TIMELINE</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="timeline-flow-container">
+        <div class="timeline-glow-line"></div>
+        <div class="timeline-progress-line" id="timelineProgress"></div>
+
+        <!-- Timeline Node 1 -->
+        <div class="timeline-node scroll-reveal" data-step="1">
+          <div class="node-marker">
+            <div class="marker-dot"></div>
+            <div class="marker-pulse"></div>
+          </div>
+          <div class="node-content">
+            <div class="node-corner"></div>
+            <div class="node-step">STAGE 01</div>
+            <h3>Concept Qualifier</h3>
+            <p>Teams submit pitch decks and videos online for initial screening.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Node 2 -->
+        <div class="timeline-node scroll-reveal" data-step="2">
+          <div class="node-marker">
+            <div class="marker-dot"></div>
+            <div class="marker-pulse"></div>
+          </div>
+          <div class="node-content">
+            <div class="node-corner"></div>
+            <div class="node-step">STAGE 02</div>
+            <h3>Hardware &amp; Architecture Phase</h3>
+            <p>Selected teams assemble components and design architecture offline on-site.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Node 3 -->
+        <div class="timeline-node scroll-reveal" data-step="3">
+          <div class="node-marker">
+            <div class="marker-dot"></div>
+            <div class="marker-pulse"></div>
+          </div>
+          <div class="node-content">
+            <div class="node-corner"></div>
+            <div class="node-step">STAGE 03</div>
+            <h3>Software &amp; Logic Sprint</h3>
+            <p>Teams develop and integrate software logic with their hardware offline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RULES SECTION ─── -->
+  <section class="rules-section" id="rules">
+    <div class="section-container">
+      <div class="section-header scroll-reveal">
+        <h2 class="section-title">RULES &amp; <span class="green-glow">REGULATIONS</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="rules-grid">
+        <!-- DO's -->
+        <div class="rules-card scroll-reveal" data-type="do">
+          <div class="rules-card-header">
+            <div class="rules-icon do-icon">✓</div>
+            <h3>DO's</h3>
+          </div>
+          <ul class="rules-list">
+            <li>Work strictly within the hackathon duration</li>
+            <li>Bring your own laptops and required components</li>
+            <li>Maintain originality in all submissions</li>
+            <li>Follow all timelines and submission rules</li>
+          </ul>
+        </div>
+
+        <!-- DON'Ts -->
+        <div class="rules-card scroll-reveal" data-type="dont">
+          <div class="rules-card-header">
+            <div class="rules-icon dont-icon">✕</div>
+            <h3>DON'Ts</h3>
+          </div>
+          <ul class="rules-list">
+            <li>Do not use pre-built projects or prior work</li>
+            <li>Do not use generative AI tools during the event</li>
+            <li>Do not copy or plagiarize code or ideas</li>
+            <li>Do not use mobile phones or smart devices during rounds</li>
+            <li>Do not violate any event protocols or instructions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TEAMS SECTION ─── -->
+  <section class="team-section" id="teams">
+    <div class="section-container">
+      <div class="section-header scroll-reveal">
+        <h2 class="section-title">ORGANIZING <span class="green-glow">TEAM</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <!-- Faculty Coordinators -->
+      <div class="team-group scroll-reveal">
+        <h3 class="group-title">Our Faculty Coordinators</h3>
+        <div class="team-grid">
+          <!-- Member 1 -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/DrAbir.jpeg" alt="Dr. Abir Chattopadhyay" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Dr. Abir Chattopadhyay</h4>
+              <p class="member-role">Faculty Coordinator</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+          <!-- Member 2 -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/DrShreya.jpeg" alt="Prof. Dr. Shreya Nag" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Prof. Dr. Shreya Nag</h4>
+              <p class="member-role">Faculty Coordinator</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leads -->
+      <div class="team-group scroll-reveal">
+        <h3 class="group-title">Leads</h3>
+        <div class="team-grid leads-grid">
+          <!-- Lead 1 -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/AbhirajSaha.jpeg" alt="Abhiraj Saha" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Abhiraj Saha</h4>
+              <p class="member-role">Event Lead</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+          <!-- Lead 2 -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/DebdipGhosh.jpeg" alt="Debdip Ghosh" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Debdip Ghosh</h4>
+              <p class="member-role">Event Lead</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+          <!-- Lead 3 -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/ShibangiBose.jpeg" alt="Shibangi Bose" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Shibangi Bose</h4>
+              <p class="member-role">Event Lead</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coordinators -->
+      <div class="team-group scroll-reveal">
+        <h3 class="group-title">Coordinators</h3>
+        <div class="team-grid coordinators-grid">
+          <!-- Subhankar -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/Subhankar.jpeg" alt="Subhankar Das Adhikary" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Subhankar Das Adhikary</h4>
+              <p class="member-role">Web Developer</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+          <!-- Rohitaswa -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/Rohitaswa.jpeg" alt="Rohitaswa Singha" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Rohitaswa Singha</h4>
+              <p class="member-role">Graphics Coordinator</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+          <!-- Rajdeb -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/RajdebPal.jpeg" alt="Rajdeb Pal" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Rajdeb Pal</h4>
+              <p class="member-role">Sponsorship Lead</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+          <!-- Raunak -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/Raunak.jpeg" alt="Raunak Dasgupta" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Raunak Dasgupta</h4>
+              <p class="member-role">Social Media Coordinator</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+          <!-- Moupriya -->
+          <div class="team-member-card">
+            <div class="member-image-container">
+              <img src="./assset/Moupriya.jpeg" alt="Maupriya Pramanik" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300'">
+              <div class="member-overlay"></div>
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Maupriya Pramanik</h4>
+              <p class="member-role">Decoration Lead</p>
+              <div class="member-socials">
+                <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                <a href="mailto:fusionix2026@gmail.com" class="social-icon" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SPONSORS SECTION ─── -->
+  <section class="sponsors-section" id="sponsors">
+    <div class="section-container">
+      <div class="section-header scroll-reveal">
+        <h2 class="section-title">OUR EVENT <span class="green-glow">SPONSORS</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <!-- Category: Community Partners -->
+      <div class="sponsor-category scroll-reveal">
+        <h3 class="category-title">Community Sponsors</h3>
+        <div class="sponsors-grid">
+          <!-- Card 1 -->
+          <div class="sponsor-card-wrapper">
+            <div class="sponsor-card">
+              <div class="sponsor-card-front">
+                <div class="sponsor-logo-box">ALPHA</div>
+                <div class="sponsor-details">
+                  <h4 class="sponsor-name">Alpha Network</h4>
+                  <span class="sponsor-badge">Community Partner</span>
+                </div>
+              </div>
+              <div class="sponsor-card-back">
+                <h4>Alpha Network</h4>
+                <p>Empowering local tech ecosystems through open-source initiatives and developer mentorship.</p>
+                <a href="#" class="sponsor-link-btn">Visit Website</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="sponsor-card-wrapper">
+            <div class="sponsor-card">
+              <div class="sponsor-card-front">
+                <div class="sponsor-logo-box">PULSE</div>
+                <div class="sponsor-details">
+                  <h4 class="sponsor-name">DevPulse</h4>
+                  <span class="sponsor-badge">Community Partner</span>
+                </div>
+              </div>
+              <div class="sponsor-card-back">
+                <h4>DevPulse</h4>
+                <p>Connecting over 50,000 regional engineers with modern learning tracks and tools.</p>
+                <a href="#" class="sponsor-link-btn">Visit Website</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="sponsor-card-wrapper">
+            <div class="sponsor-card">
+              <div class="sponsor-card-front">
+                <div class="sponsor-logo-box">GUILD</div>
+                <div class="sponsor-details">
+                  <h4 class="sponsor-name">GuildCraft</h4>
+                  <span class="sponsor-badge">Community Partner</span>
+                </div>
+              </div>
+              <div class="sponsor-card-back">
+                <h4>GuildCraft</h4>
+                <p>A non-profit foundation focused on bridging the digital divide in classrooms.</p>
+                <a href="#" class="sponsor-link-btn">Visit Website</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: Logo Sponsors -->
+      <div class="sponsor-category scroll-reveal">
+        <h3 class="category-title">Logo Sponsors</h3>
+        <div class="sponsors-grid">
+          <!-- Card 1 -->
+          <div class="sponsor-card-wrapper">
+            <div class="sponsor-card">
+              <div class="sponsor-card-front">
+                <div class="sponsor-logo-box">VRTX</div>
+                <div class="sponsor-details">
+                  <h4 class="sponsor-name">Vertex Design</h4>
+                  <span class="sponsor-badge">Branding Partner</span>
+                </div>
+              </div>
+              <div class="sponsor-card-back">
+                <h4>Vertex Design</h4>
+                <p>A premium UI/UX design studio crafting digital identities for startup teams.</p>
+                <a href="#" class="sponsor-link-btn">Visit Website</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="sponsor-card-wrapper">
+            <div class="sponsor-card">
+              <div class="sponsor-card-front">
+                <div class="sponsor-logo-box">PXFG</div>
+                <div class="sponsor-details">
+                  <h4 class="sponsor-name">PixelForge</h4>
+                  <span class="sponsor-badge">Branding Partner</span>
+                </div>
+              </div>
+              <div class="sponsor-card-back">
+                <h4>PixelForge</h4>
+                <p>Specialists in high-fidelity vector assets and scalable design languages.</p>
+                <a href="#" class="sponsor-link-btn">Visit Website</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="sponsor-card-wrapper">
+            <div class="sponsor-card">
+              <div class="sponsor-card-front">
+                <div class="sponsor-logo-box">NEON</div>
+                <div class="sponsor-details">
+                  <h4 class="sponsor-name">Neon Agency</h4>
+                  <span class="sponsor-badge">Branding Partner</span>
+                </div>
+              </div>
+              <div class="sponsor-card-back">
+                <h4>Neon Agency</h4>
+                <p>Modern creative studio building immersive visual narratives across web media.</p>
+                <a href="#" class="sponsor-link-btn">Visit Website</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: IT Sponsors -->
+      <div class="sponsor-category scroll-reveal">
+        <h3 class="category-title">IT Sponsors</h3>
+        <div class="sponsors-grid it-grid">
+          <!-- Card 1 -->
+          <div class="sponsor-card-wrapper">
+            <div class="sponsor-card">
+              <div class="sponsor-card-front">
+                <div class="sponsor-logo-box">QTM</div>
+                <div class="sponsor-details">
+                  <h4 class="sponsor-name">Quantum Cloud</h4>
+                  <span class="sponsor-badge">Infrastructure Provider</span>
+                </div>
+              </div>
+              <div class="sponsor-card-back">
+                <h4>Quantum Cloud</h4>
+                <p>Providing high-availability servers and cloud architecture for live coding labs.</p>
+                <a href="#" class="sponsor-link-btn">Visit Website</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="sponsor-card-wrapper">
+            <div class="sponsor-card">
+              <div class="sponsor-card-front">
+                <div class="sponsor-logo-box">SHLD</div>
+                <div class="sponsor-details">
+                  <h4 class="sponsor-name">CyberShield</h4>
+                  <span class="sponsor-badge">Infrastructure Provider</span>
+                </div>
+              </div>
+              <div class="sponsor-card-back">
+                <h4>CyberShield</h4>
+                <p>Securing event communication channels and ensuring strict user privacy protocols.</p>
+                <a href="#" class="sponsor-link-btn">Visit Website</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to action for sponsors -->
+      <div class="sponsor-cta scroll-reveal">
+        <a href="https://fusionixsponsers.carrd.co/" target="_blank" class="sponsor-apply-btn">
+          <span>WANT TO BE A SPONSOR?</span>
+          <span class="btn-shine"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ SECTION ─── -->
+  <section class="faq-section" id="faq">
+    <div class="section-container">
+      <div class="section-header scroll-reveal">
+        <h2 class="section-title">FREQUENTLY ASKED <span class="green-glow">QUESTIONS</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="faq-accordion-container scroll-reveal">
+        <!-- FAQ Item 1 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-1">
+            <span class="faq-question-text">Why should I join FusioniX?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-1" role="region">
+            <div class="faq-answer-inner">
+              <ul>
+                <li>Get a chance to win from a ₹50,000 prize pool.</li>
+                <li>Gain exposure to integrated hardware and software systems, extending beyond conventional academic projects.</li>
+                <li>Engage in hands-on development by working on real-world challenges within a time-bound environment.</li>
+                <li>Collaborate with participants from diverse institutions and technical backgrounds.</li>
+                <li>Present your ideas and prototypes before a panel of evaluators.</li>
+                <li>The platform offers scope for professional visibility, with potential pathways toward internships and career opportunities for distinguished participants.</li>
+                <li>Promising solutions may attract further exploration, development, or real-world applicability beyond the duration of the hackathon.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-2">
+            <span class="faq-question-text">Who can participate?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-2" role="region">
+            <div class="faq-answer-inner">
+              <p>Current students from IEM Newtown Campus and IEM Saltlake Campus are eligible to participate.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-3">
+            <span class="faq-question-text">What is the maximum/minimum team size?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-3" role="region">
+            <div class="faq-answer-inner">
+              <p>Each team may consist of a minimum of 3 and a maximum of 4 participants.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-4">
+            <span class="faq-question-text">Are cross-institutional teams between both campuses allowed?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-4" role="region">
+            <div class="faq-answer-inner">
+              <p>Yes. Teams may be formed with students from either of the two campuses.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-5">
+            <span class="faq-question-text">Can I participate solo?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-5" role="region">
+            <div class="faq-answer-inner">
+              <p>We strongly encourage teamwork, solo participation will not be permitted.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 6 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-6">
+            <span class="faq-question-text">What is the participation fee?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-6" role="region">
+            <div class="faq-answer-inner">
+              <p>The registration fee for participation is 400 INR per team.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 7 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-7">
+            <span class="faq-question-text">What is the theme of this Hackathon?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-7" role="region">
+            <div class="faq-answer-inner">
+              <p>This hackathon focuses on the theme of sustainability, encouraging participants to develop innovative solutions that address environmental and social challenges for a better future.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 8 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-8">
+            <span class="faq-question-text">Where will the grand finale be held?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-8" role="region">
+            <div class="faq-answer-inner">
+              <p>The grand finale will be hosted at:
+              University of Engineering and Management,
+              University Area, Action Area III,
+              Newtown, Kolkata – 700160.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 9 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-9">
+            <span class="faq-question-text">Can I participate remotely?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-9" role="region">
+            <div class="faq-answer-inner">
+              <p>The idea submission round will be conducted online, allowing participants to take part remotely. However, all subsequent rounds will be held offline, and participants must be physically present for them.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 10 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-10">
+            <span class="faq-question-text">Are we allowed to leave the campus before the conclusion of the hackathon?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-10" role="region">
+            <div class="faq-answer-inner">
+              <p>No. Participants must remain on campus until the hackathon concludes. Leaving early will result in disqualification, as midway evaluations will take place.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 11 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-11">
+            <span class="faq-question-text">Will there be any food provided by the organising team?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-11" role="region">
+            <div class="faq-answer-inner">
+              <p>Lunch, snacks, and dinner will be provided to all participants by the organising team.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 12 (initially hidden) -->
+        <div class="faq-item hidden-faq">
+          <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-12">
+            <span class="faq-question-text">If we have any queries, where should we reach out?</span>
+            <span class="faq-icon-indicator">+</span>
+          </button>
+          <div class="faq-answer-panel" id="faq-ans-12" role="region">
+            <div class="faq-answer-inner">
+              <p>For any further queries, please contact the event leads using the phone numbers provided on the website.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Toggle Button -->
+      <div class="faq-more-btn-wrap scroll-reveal">
+        <button id="showMoreFaqBtn" class="faq-toggle-btn">Show More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER SECTION ─── -->
+  <footer class="footer-section" id="contact">
+    <div class="footer-container">
+      
+      <!-- Col 1: Branding & Contacts -->
+      <div class="footer-col brand-col scroll-reveal">
+        <h3 class="footer-brand">FusioniX'26</h3>
+        <p class="footer-desc">
+          The Ultimate Sustainable Tech & IoT Innovation Hackathon organized by ECE & CSE(IoT), UEM Kolkata.
+        </p>
+        
+        <div class="footer-contacts">
+          <table class="contacts-table">
+            <tr>
+              <td class="icon-cell">📞</td>
+              <td><a href="tel:+917063194265" class="contact-link">Abhiraj Saha</a></td>
+              <td class="phone-cell"><a href="tel:+917063194265" class="contact-link">+91 70631 94265</a></td>
+            </tr>
+            <tr>
+              <td class="icon-cell">📞</td>
+              <td><a href="tel:+919876543210" class="contact-link">Debdip Ghosh</a></td>
+              <td class="phone-cell"><a href="tel:+919876543210" class="contact-link">+91 98765 43210</a></td>
+            </tr>
+            <tr>
+              <td class="icon-cell">📞</td>
+              <td><a href="tel:+919123456789" class="contact-link">Shibangi Bose</a></td>
+              <td class="phone-cell"><a href="tel:+919123456789" class="contact-link">+91 91234 56789</a></td>
+            </tr>
+          </table>
+          
+          <div class="email-row">
+            <span class="icon-cell">📧</span>
+            <a href="mailto:fusionix2026@gmail.com" class="contact-link">fusionix2026@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="YOUR_INSTAGRAM_LINK" target="_blank" class="social-btn" aria-label="Instagram">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram Icon">
+          </a>
+          <a href="YOUR_LINKEDIN_LINK" target="_blank" class="social-btn" aria-label="LinkedIn">
+            <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" alt="LinkedIn Icon">
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Navigation Links -->
+      <div class="footer-col links-col scroll-reveal">
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#teams">Teams</a></li>
+          <li><a href="#sponsors">Sponsors</a></li>
+          <li><a href="#faq">FAQ's</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Map & Address -->
+      <div class="footer-col map-col scroll-reveal">
+        <h4 class="footer-title">UEM Kolkata Location</h4>
+        <div class="map-wrapper">
+          <iframe
+            src="https://maps.google.com/maps?q=University%20of%20Engineering%20and%20Management%20Kolkata&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="UEM Kolkata location map">
+          </iframe>
+        </div>
+        <p class="footer-address">
+          📍 University of Engineering & Management, AA-III/B, University Area, New Town, Kolkata, West Bengal, 700160
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 FUSIONIX. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Cyber Music Player HUD Widget -->
+  <div class="music-player-hud" id="musicPlayerHud">
+    <div class="hud-corner corner-tl"></div>
+    <div class="hud-corner corner-tr"></div>
+    <div class="hud-corner corner-bl"></div>
+    <div class="hud-corner corner-br"></div>
+    <div class="player-header">
+      <span class="player-title">NEURAL SOUNDSCAPE FEED</span>
+      <span class="player-status-light" id="playerStatusLight"></span>
+    </div>
+    <div class="player-body">
+      <div class="player-controls">
+        <button class="player-btn" id="playerPlayBtn" aria-label="Play backing music">▶</button>
+        <div class="volume-container">
+          <span class="volume-icon" id="playerVolumeIcon">🔈</span>
+          <input type="range" id="playerVolume" class="volume-slider" min="0" max="100" value="30" aria-label="Volume slider">
+        </div>
+      </div>
+      <div class="visualizer-container">
+        <canvas id="visualizerCanvas" class="visualizer-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cyber Shell Assistant Terminal -->
+  <div class="cyber-terminal minimized" id="cyberTerminal" aria-hidden="true">
+    <div class="terminal-header">
+      <div class="terminal-dot"></div>
+      <span class="terminal-title">FUSIONIX SHELL</span>
+      <button class="terminal-toggle-btn" id="terminalToggle" aria-label="Expand shell">+</button>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <div class="terminal-output" id="terminalOutput">
+        <div>FUSIONIX [Version 1.0.6]</div>
+        <div>(c) SECURE COGNITIVE SHIELDS ACTIVE.</div>
+        <br>
+        <div>Type <span class="green-glow-text">help</span> to query the system matrix.</div>
+        <br>
+      </div>
+      <div class="terminal-input-line">
+        <span class="prompt">></span>
+        <input type="text" id="terminalInput" placeholder="Enter command..." autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Custom JS Module -->
+  <script type="module" src="script.js?v=3"></script>
+
+</body>
+
+</html>
